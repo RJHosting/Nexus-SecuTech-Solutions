@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Nexus SecuTech Solutions provides reliable IT and cybersecurity services for businesses and individuals. Protect your digital world with our expert solutions.">
+  <meta name="keywords" content="cybersecurity, IT support, network setup, security audit, IT services, small business security">
+  <meta name="author" content="Nexus SecuTech Solutions">
+  <title>Nexus SecuTech | Secure Your Digital World</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0C15;
+      color: #EFF3F8;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F111A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C3E66;
+      border-radius: 10px;
+    }
+
+    /* reusable classes */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #A0C0F0 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .btn-primary {
+      background: #0A66C2;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 20px rgba(10, 102, 194, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #0A5BB0;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(10, 102, 194, 0.3);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: white;
+      font-weight: 500;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline-light:hover {
+      border-color: #0A66C2;
+      background: rgba(10, 102, 194, 0.1);
+    }
+
+    /* header & nav */
+    header {
+      background: rgba(8, 10, 20, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(48, 80, 120, 0.3);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(120deg, #FFFFFF, #6C9FD6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #EFF3F8;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #3B82F6;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* hero */
+    .hero {
+      padding: 5rem 0 4rem 0;
+      background: radial-gradient(circle at 10% 20%, rgba(8, 20, 45, 0.9), #05070f);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #B0C4DE;
+      margin-bottom: 2rem;
+      max-width: 550px;
+    }
+    .hero-icon {
+      flex: 0.8;
+      text-align: center;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-icon i {
+      font-size: 11rem;
+      color: #1E4A76;
+      filter: drop-shadow(0 0 12px rgba(30, 74, 118, 0.5));
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* cards grid */
+    .services-grid, .features-grid, .core-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .service-card {
+      background: rgba(18, 22, 40, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(56, 88, 128, 0.4);
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #2C6E9E;
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.5);
+      background: rgba(25, 32, 55, 0.8);
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #3B82F6;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      color: #B9CFE8;
+      font-size: 0.95rem;
+    }
+    .feature-item {
+      background: rgba(12, 16, 30, 0.6);
+      border-radius: 24px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .feature-item i {
+      font-size: 2.2rem;
+      color: #3B82F6;
+      margin-bottom: 1rem;
+    }
+    .cta-block {
+      background: linear-gradient(115deg, #0C182C, #071126);
+      border-radius: 36px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-form {
+      flex: 1.5;
+      background: #0F1322;
+      padding: 2rem;
+      border-radius: 32px;
+    }
+    .contact-info {
+      flex: 1;
+      background: #0F1322;
+      padding: 2rem;
+      border-radius: 32px;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      background: #191E30;
+      border: 1px solid #2A3452;
+      border-radius: 24px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+    }
+    button[type="submit"] {
+      width: 100%;
+      background: #0A66C2;
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .contact-details p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .free-check-btn {
+      background: transparent;
+      border: 1.5px solid #3B82F6;
+      color: #3B82F6;
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.9rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .free-check-btn:hover {
+      background: #3B82F6;
+      color: white;
+    }
+    footer {
+      background: #03050B;
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(59,130,246,0.2);
+    }
+
+    /* responsive */
+    @media (max-width: 850px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: #0B0F1A;
+        width: 70%;
+        height: calc(100vh - 70px);
+        padding: 2rem;
+        gap: 2rem;
+        transition: 0.3s;
+        backdrop-filter: blur(10px);
+        border-right: 1px solid #1F2A46;
+        z-index: 999;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-icon i {
+        font-size: 6rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    .hidden-animate {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <h1>NEXUS<span style="color:#3B82F6">SECUTECH</span></h1>
+    </div>
+    <button class="menu-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HOME Section (Hero + Overview + Why Choose + CTA) -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Secure Your Digital World</h1>
+          <p>Trusted IT and Cybersecurity Solutions for Businesses and Individuals.</p>
+          <a href="#contact" class="btn-primary"><i class="fas fa-shield-alt"></i> Get Free Consultation</a>
+        </div>
+        <div class="hero-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview Section (Home) -->
+  <section style="padding-top: 2rem;">
+    <div class="container">
+      <h2 class="section-title">What We Offer</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-shield-virus"></i>
+          <h3>Cybersecurity Solutions</h3>
+          <p>Threat protection, endpoint defense, and proactive monitoring.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-network-wired"></i>
+          <h3>Network Setup & Configuration</h3>
+          <p>Reliable, encrypted networks optimized for performance.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-headset"></i>
+          <h3>IT Support Services</h3>
+          <p>24/7 troubleshooting, maintenance, and system updates.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Basic Security Audits</h3>
+          <p>Identify weaknesses and strengthen your digital footprint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <i class="fas fa-check-circle"></i>
+          <h3>Reliable & Secure</h3>
+          <p>Bank-grade encryption & zero-trust principles</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-dollar-sign"></i>
+          <h3>Affordable Services</h3>
+          <p>Transparent pricing for startups & SMBs</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-bolt"></i>
+          <h3>Quick Response</h3>
+          <p>Rapid incident response and priority support</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-microchip"></i>
+          <h3>Future-focused Tech</h3>
+          <p>AI-driven security & scalable infrastructure</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Block (Home) -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-block">
+        <h2 style="font-size: 1.9rem;">Ready for Peace of Mind?</h2>
+        <p style="margin: 1rem 0 1.8rem;">Contact us today for a free consultation and security roadmap.</p>
+        <a href="#contact" class="btn-primary"><i class="fas fa-phone-alt"></i> Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PAGE (full details section) -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Core Services</h2>
+      <div class="core-services-grid">
+        <div class="service-card">
+          <i class="fas fa-shield-hog"></i>
+          <h3>Cybersecurity Solutions</h3>
+          <p>Protect systems and data from threats. Next-gen firewalls, EDR, and real-time threat intelligence.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-wifi"></i>
+          <h3>Network Setup</h3>
+          <p>Setup secure and reliable networks with VLAN segmentation, VPN access, and robust encryption.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-laptop-code"></i>
+          <h3>IT Support</h3>
+          <p>Troubleshooting and system maintenance — from helpdesk to server patching and cloud migrations.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-search"></i>
+          <h3>Security Audits</h3>
+          <p>Identify vulnerabilities and improve safety with penetration testing and compliance checks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Nexus SecuTech</h2>
+      <div style="max-width: 900px; margin: 0 auto; background: rgba(18, 22, 44, 0.5); padding: 2.5rem; border-radius: 32px; text-align: center; border: 1px solid rgba(59,130,246,0.2);">
+        <i class="fas fa-building" style="font-size: 3rem; color: #3B82F6; margin-bottom: 1rem; display: inline-block;"></i>
+        <p style="font-size: 1.2rem; line-height: 1.6;">Nexus SecuTech Solutions provides reliable IT and cybersecurity services designed to protect digital systems and ensure smooth operations. We focus on delivering secure, efficient, and scalable solutions for modern businesses.</p>
+        <div style="margin-top: 1.8rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <span><i class="fas fa-shield-alt"></i> 24/7 protection</span>
+          <span><i class="fas fa-chart-line"></i> Scalable growth</span>
+          <span><i class="fas fa-users"></i> Client-first approach</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-wrapper">
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3 style="margin-bottom: 1.5rem;">Send a message</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+              <textarea rows="4" id="message" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <!-- extra CTA: Request a Free IT Security Check -->
+          <button id="freeSecurityBtn" class="free-check-btn"><i class="fas fa-shield-alt"></i> Request a Free IT Security Check</button>
+        </div>
+        <!-- Contact details -->
+        <div class="contact-info">
+          <h3><i class="fas fa-address-card"></i> Contact Info</h3>
+          <div class="contact-details">
+            <p><i class="fas fa-envelope" style="width: 30px;"></i> info@nexussecutechsolutions.com</p>
+            <p><i class="fas fa-phone-alt"></i> +1 (800) 742-6389</p>
+            <p><i class="fas fa-map-marker-alt"></i> Virtual HQ — Serving North America & EU</p>
+            <hr style="margin: 1.5rem 0; border-color: #25344F;">
+            <div style="text-align: center;">
+              <i class="fas fa-clock"></i> Support 24/7<br>
+              <span style="font-size: 0.85rem;">Emergency response within 1 hour</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Nexus SecuTech Solutions — Securing tomorrow, today.</p>
+    <p style="margin-top: 0.6rem; font-size: 0.85rem;"><i class="fas fa-shield-hog"></i> Trusted Cybersecurity Partner</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if(menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    // close on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  // Smooth scroll + active highlight
+  const sections = document.querySelectorAll('section[id]');
+  function updateActiveNav() {
+    let scrollPos = window.scrollY + 150;
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+      if(scrollPos >= top && scrollPos < top + height) {
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.remove('active-nav');
+          if(link.getAttribute('href') === `#${id}`) {
+            link.style.color = "#3B82F6";
+          } else {
+            link.style.color = "#EFF3F8";
+          }
+        });
+      }
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav);
+  updateActiveNav();
+
+  // Intersection Observer for fade-in animation
+  const animatedElements = document.querySelectorAll('.service-card, .feature-item, .core-services-grid .service-card, .contact-form, .contact-info, .cta-block, #about div');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  animatedElements.forEach(el => {
+    el.classList.add('hidden-animate');
+    observer.observe(el);
+  });
+  // manual fix for hero already visible
+  document.querySelectorAll('.hero-content, .hero-icon').forEach(el => el.classList.add('animate-in'));
+
+  // Form submission alert
+  const form = document.getElementById('contactForm');
+  if(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      if(name) {
+        alert(`Thank you ${name}! Your message has been sent. A Nexus security expert will reach out within 24 hours.`);
+        form.reset();
+      } else {
+        alert("Please enter your name and message.");
+      }
+    });
+  }
+
+  // "Request a Free IT Security Check" button action
+  const freeBtn = document.getElementById('freeSecurityBtn');
+  if(freeBtn) {
+    freeBtn.addEventListener('click', () => {
+      // scroll to form and prepopulate optional? just show intent alert
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        alert("🚀 Request received! We'll contact you to schedule a free security audit and vulnerability scan.");
+      }, 500);
+    });
+  }
+
+  // Add subtle network/glow animation to icons
+  const icons = document.querySelectorAll('.service-card i, .feature-item i');
+  icons.forEach(icon => {
+    icon.addEventListener('mouseenter', () => {
+      icon.style.transform = 'scale(1.1)';
+      icon.style.transition = '0.2s';
+    });
+    icon.addEventListener('mouseleave', () => {
+      icon.style.transform = 'scale(1)';
+    });
+  });
+
+  // add lock & shield background details - dynamic
+  console.log("Nexus SecuTech — Secure Digital World");
+</script>
+<style>
+  .active-nav {
+    color: #3B82F6 !important;
+  }
+  .service-card i, .feature-item i {
+    transition: transform 0.2s;
+  }
+  .btn-primary i, .free-check-btn i {
+    margin-right: 6px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .contact-info i {
+    color: #3B82F6;
+    width: 28px;
+  }
+  .cta-block .btn-primary {
+    background: #1E4A76;
+  }
+  .cta-block .btn-primary:hover {
+    background: #0A66C2;
+  }
+  @media (max-width: 680px) {
+    .container {
+      padding: 0 1.5rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+    }
+  }
+  .hidden-animate {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  .animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  #home .hero {
+    padding-bottom: 2rem;
+  }
+</style>
+</body>
+</html>
